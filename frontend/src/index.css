@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: #0F0E0C;
+    color: #E9E4D8;
+}
+
+code, .mono {
+    font-family: 'JetBrains Mono', Menlo, Monaco, Consolas, monospace;
+}
+
+.font-display {
+    font-family: 'Playfair Display', 'Fraunces', Georgia, serif;
+    letter-spacing: -0.01em;
+}
+
+.font-editorial {
+    font-family: 'Fraunces', 'Playfair Display', Georgia, serif;
+}
+
+/* Subtle grain noise overlay */
+.grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.5;
+    mix-blend-mode: overlay;
+}
+
+/* Glass card */
+.glass {
+    background: rgba(30, 27, 22, 0.55);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(212, 175, 122, 0.12);
+}
+
+/* Gold glow */
+.gold-ring {
+    box-shadow: 0 0 0 1px rgba(212, 175, 122, 0.35), 0 20px 60px -20px rgba(212, 175, 122, 0.25);
+}
+
+/* Smooth scroll */
+html { scroll-behavior: smooth; }
+
+/* Custom selection */
+::selection { background: #D4AF7A; color: #0F0E0C; }
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #17140F; }
+::-webkit-scrollbar-thumb { background: #3a332a; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #D4AF7A; }
+
+/* Hero animated gradient mesh */
+.mesh-bg {
+    background:
+        radial-gradient(60% 50% at 20% 20%, rgba(212,175,122,0.18) 0%, rgba(212,175,122,0) 60%),
+        radial-gradient(50% 40% at 80% 10%, rgba(234,205,155,0.14) 0%, rgba(234,205,155,0) 60%),
+        radial-gradient(70% 50% at 80% 80%, rgba(120,90,60,0.22) 0%, rgba(120,90,60,0) 60%),
+        linear-gradient(180deg, #0F0E0C 0%, #15130F 100%);
+}
+
+/* Marquee */
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 40s linear infinite; }
+
+@keyframes floaty {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+.animate-floaty { animation: floaty 6s ease-in-out infinite; }
+
+@keyframes shine {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+.shimmer {
+    background: linear-gradient(90deg, transparent, rgba(212,175,122,0.25), transparent);
+    background-size: 200% 100%;
+    animation: shine 3s linear infinite;
+}
+
+/* Dotted grid */
+.dotgrid {
+    background-image: radial-gradient(rgba(233,228,216,0.07) 1px, transparent 1px);
+    background-size: 22px 22px;
+}
+
+@layer base {
+  :root {
+        --background: 36 18% 5%;
+        --foreground: 40 30% 88%;
+        --card: 36 15% 8%;
+        --card-foreground: 40 30% 88%;
+        --popover: 36 15% 8%;
+        --popover-foreground: 40 30% 88%;
+        --primary: 36 45% 65%;
+        --primary-foreground: 36 20% 8%;
+        --secondary: 36 10% 14%;
+        --secondary-foreground: 40 30% 88%;
+        --muted: 36 10% 14%;
+        --muted-foreground: 40 10% 60%;
+        --accent: 36 35% 55%;
+        --accent-foreground: 36 20% 8%;
+        --destructive: 0 70% 55%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 36 15% 18%;
+        --input: 36 15% 18%;
+        --ring: 36 45% 65%;
+        --radius: 0.6rem;
+    }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; }
+}
